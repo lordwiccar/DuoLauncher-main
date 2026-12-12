@@ -604,6 +604,8 @@
     <string name="glass_liquid">Flüssig</string>
     <string name="glass_liquid_detail">Klares Glas mit hellen Rändern auf Dock, Ordnern, Nachrichten und Alle Apps. Die Ränder brechen das Hintergrundbild, wenn es in iDuo festgelegt wurde.</string>
     <string name="glass_liquid_android_wallpaper">Dieses Hintergrundbild wurde in Android festgelegt, und Android lässt Apps es nicht lesen, daher bleibt das Glas klar. Wähle hier dasselbe Bild aus, dann brechen es die Ränder.</string>
+    <string name="glass_accent">Akzent aus dem Hintergrundbild</string>
+    <string name="glass_accent_detail">Im dunklen Modus bekommen Dock und Ordner dunkleres Glas mit einem Hauch der Farben des Hintergrundbilds.</string>
     <string name="status_menu_battery">Akku</string>
     <string name="status_menu_wifi">WLAN</string>
     <string name="status_menu_mobile">Mobilfunknetz</string>

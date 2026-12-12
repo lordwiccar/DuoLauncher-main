@@ -624,6 +624,8 @@
     <string name="glass_liquid">Płynne</string>
     <string name="glass_liquid_detail">Przezroczyste szkło z jasnymi krawędziami na doku, folderach, aktualnościach i liście aplikacji. Krawędzie załamują tapetę, jeśli została ustawiona w iDuo.</string>
     <string name="glass_liquid_android_wallpaper">Ta tapeta została ustawiona w Androidzie, a Android nie pozwala aplikacjom jej odczytać, więc szkło pozostaje przezroczyste. Wybierz tutaj ten sam obraz, a krawędzie zaczną go załamywać.</string>
+    <string name="glass_accent">Akcent z tapety</string>
+    <string name="glass_accent_detail">W trybie ciemnym dok i foldery dostają ciemniejsze szkło z delikatnym odcieniem kolorów tapety.</string>
     <string name="status_menu_battery">Bateria</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">Sieć komórkowa</string>

@@ -221,7 +221,7 @@ internal fun FolderPanel(
             .then(if (liquid) Modifier.liquidGlass(RoundedCornerShape(30.dp)) else Modifier)
             .testTag("folder-panel-content"),
             // Liquid starts out clearer; the transparency setting still moves it from there.
-            color = Glass.copy(alpha = (1f - transparency.coerceIn(0f, MAX_FOLDER_TRANSPARENCY)) * if (liquid) .55f else 1f), contentColor = Ink, shape = RoundedCornerShape(30.dp),
+            color = (LocalGlassAccent.current ?: Glass).copy(alpha = (1f - transparency.coerceIn(0f, MAX_FOLDER_TRANSPARENCY)) * if (liquid) .55f else 1f), contentColor = Ink, shape = RoundedCornerShape(30.dp),
             border = if (liquid) null else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .6f))) {
             Column(Modifier.padding(FolderPadding), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (editing) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

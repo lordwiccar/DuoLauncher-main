@@ -390,7 +390,7 @@ private fun settingsEntries(): List<SettingsEntry> {
     fun entries(page: SettingsPage, vararg titles: Int) = titles.map { page to it }
     val all = entries(SettingsPage.APPEARANCE, R.string.wallpaper, R.string.use_iduo_dunes, R.string.choose_photo,
             R.string.android_wallpaper, R.string.settings_color_mode, R.string.appearance_dark, R.string.appearance_sun,
-            R.string.glass_style, R.string.folder_transparency, R.string.folder_shape, R.string.icon_shape, R.string.icon_style, R.string.settings_icon_pack) +
+            R.string.glass_style, R.string.glass_accent, R.string.folder_transparency, R.string.folder_shape, R.string.icon_shape, R.string.icon_style, R.string.settings_icon_pack) +
         entries(SettingsPage.HOME, R.string.grid_layout, R.string.icon_size, R.string.row_spacing, R.string.show_app_names,
             R.string.notification_badges, R.string.settings_fold_animation,
             R.string.choose_home_apps, R.string.widgets, R.string.show_status, R.string.all_apps_view, R.string.reset_layout,
@@ -639,6 +639,8 @@ private fun AppearancePage(model: LauncherModel, state: LauncherState, appearanc
                 }
             }
         }
+        SwitchRow(stringResource(R.string.glass_accent), stringResource(R.string.glass_accent_detail), state.glassAccent,
+            model::setGlassAccent, tag = "glass-accent")
     }
     SettingsGroup {
         GroupBody {

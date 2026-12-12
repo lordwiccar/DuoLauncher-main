@@ -562,6 +562,8 @@
     <string name="glass_liquid">リキッド</string>
     <string name="glass_liquid_detail">ドック、フォルダ、ニュース、「すべてのアプリ」に、縁が明るい透明なガラスを使います。iDuo で設定した壁紙は、縁で屈折します。</string>
     <string name="glass_liquid_android_wallpaper">この壁紙は Android で設定されています。Android ではアプリが壁紙を読み取れないため、ガラスは透明のままです。ここで同じ画像を選択すると、縁で屈折するようになります。</string>
+    <string name="glass_accent">壁紙のアクセント</string>
+    <string name="glass_accent_detail">ダークモードでは、ドックとフォルダのガラスが暗くなり、壁紙の色がほのかに加わります。</string>
     <string name="status_menu_battery">バッテリー</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">モバイルネットワーク</string>

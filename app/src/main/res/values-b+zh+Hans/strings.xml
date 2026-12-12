@@ -562,6 +562,8 @@
     <string name="glass_liquid">液态</string>
     <string name="glass_liquid_detail">程序坞、文件夹、新闻和“所有应用”使用边缘明亮的透明玻璃。如果壁纸是在 iDuo 中设置的，边缘会折射壁纸。</string>
     <string name="glass_liquid_android_wallpaper">这张壁纸是在 Android 中设置的，而 Android 不允许应用读取它，因此玻璃保持透明。在此处选择同一张图片后，边缘就会折射它。</string>
+    <string name="glass_accent">壁纸强调色</string>
+    <string name="glass_accent_detail">在深色模式下，程序坞和文件夹的玻璃会更深，并略带壁纸的色彩。</string>
     <string name="status_menu_battery">电池</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">移动网络</string>

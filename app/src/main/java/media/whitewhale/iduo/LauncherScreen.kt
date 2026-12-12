@@ -836,6 +836,8 @@ fun LauncherScreen(
                 compact = contentHeight < 500.dp, iconSize = dockIconSize(geometry.iconSize).dp)
             val dockGlass = state.dockBackground
             val dockLiquid = dockGlass && state.glassStyle == GlassStyle.LIQUID
+            val glassAccent = LocalGlassAccent.current
+            val dockFrost = glassAccent?.copy(alpha = FROSTED_ACCENT_DOCK_TINT) ?: Glass.copy(alpha = .32f)
             if (dockMode != DockMode.HIDDEN) Surface(Modifier.align(Alignment.TopEnd).padding(end = 12.dp).offset(y = geometry.dockTop.dp)
                 .width(preset.dockWidth.dp).height(geometry.dockHeight.dp).graphicsLayer {
                     // Composite the stationary dock independently of the shared pager layer.
@@ -850,13 +852,13 @@ fun LauncherScreen(
                 } else Modifier).testTag("dock"),
                 // Frosted glass covers what lies behind, so icons under a sliding dock do not show through.
                 shape = RoundedCornerShape(30.dp), color = when {
-                    dockLiquid -> Color.White.copy(alpha = LIQUID_DOCK_TINT)
-                    dockGlass -> Glass.copy(alpha = .32f)
+                    dockLiquid -> glassAccent?.copy(alpha = LIQUID_ACCENT_DOCK_TINT) ?: Color.White.copy(alpha = LIQUID_DOCK_TINT)
+                    dockGlass -> dockFrost
                     else -> Color.Transparent
                 },
                 border = if (dockGlass && !dockLiquid) androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .3f)) else null) {
                 if (dockGlass && !dockLiquid && !ownWallpaper && SamsungBlur.available)
-                    SamsungWallpaperBlur(DOCK_SAMSUNG_BLUR, 30.dp, Glass.copy(alpha = .32f), Modifier.fillMaxSize())
+                    SamsungWallpaperBlur(DOCK_SAMSUNG_BLUR, 30.dp, dockFrost, Modifier.fillMaxSize())
                 Column(Modifier.padding(vertical = 8.dp).verticalScroll(dockScroll)) {
                     DockAppColumn(state.dock, previewLayout.dock, appsById, geometry.dockRowHeight,
                         dockIconSize(geometry.iconSize), drag, insertionTarget,

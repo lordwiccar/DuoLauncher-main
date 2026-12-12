@@ -123,6 +123,8 @@ data class LauncherState(
     val dockBackground: Boolean = true,
     /** What the dock, folders, news and All apps are made of. */
     val glassStyle: GlassStyle = GlassStyle.FROSTED,
+    /** In dark mode, the dock's and folders' glass is darker, with a hint of the wallpaper's palette. */
+    val glassAccent: Boolean = false,
     /** How the dock appears on the cover screen; the inner screen always shows it. */
     val dockMode: DockMode = DockMode.SHOWN,
     /** The cover screen has its own Home layout instead of mirroring the inner screen's. */
@@ -660,6 +662,10 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
         if (statePayloadInvalid) return
         mutable.update { it.copy(glassStyle = value) }; persist()
     }
+    fun setGlassAccent(value: Boolean) {
+        if (statePayloadInvalid) return
+        mutable.update { it.copy(glassAccent = value) }; persist()
+    }
     fun setDockBackground(value: Boolean) {
         if (statePayloadInvalid) return
         mutable.update { it.copy(dockBackground = value) }; persist()
@@ -898,6 +904,7 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
             .put("leftPage", s.leftPage.name)
             .put("dockBackground", s.dockBackground)
             .put("glassStyle", s.glassStyle.name)
+            .put("glassAccent", s.glassAccent)
             .put("doubleTapLock", s.doubleTapLock)
             .put("swipeDownShade", s.swipeDownShade)
             .put("swipeUpSearch", s.swipeUpSearch)
@@ -1090,6 +1097,7 @@ class LauncherModel(application: Application) : AndroidViewModel(application) {
             leftPage = LeftPage.entries.firstOrNull { it.name == j.optString("leftPage") } ?: LeftPage.GOOGLE_NEWS,
             dockBackground = j.optBoolean("dockBackground", true),
             glassStyle = GlassStyle.entries.firstOrNull { it.name == j.optString("glassStyle") } ?: GlassStyle.FROSTED,
+            glassAccent = j.optBoolean("glassAccent", false),
             doubleTapLock = j.optBoolean("doubleTapLock", true),
             swipeDownShade = j.optBoolean("swipeDownShade", true),
             swipeUpSearch = j.optBoolean("swipeUpSearch", true),

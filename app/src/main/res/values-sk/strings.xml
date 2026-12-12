@@ -624,6 +624,8 @@
     <string name="glass_liquid">Tekuté</string>
     <string name="glass_liquid_detail">Číre sklo s jasnými okrajmi na doku, priečinkoch, novinkách a v zozname aplikácií. Okraje ohýbajú tapetu, ak bola nastavená v iDuo.</string>
     <string name="glass_liquid_android_wallpaper">Táto tapeta je nastavená v Androide a ten aplikáciám nedovoľuje ju čítať, takže sklo zostáva číre. Vyberte tu rovnaký obrázok a okraje ho začnú ohýbať.</string>
+    <string name="glass_accent">Akcent z tapety</string>
+    <string name="glass_accent_detail">V tmavom režime dostanú dok a priečinky tmavšie sklo s nádychom farieb tapety.</string>
     <string name="status_menu_battery">Batéria</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">Mobilná sieť</string>

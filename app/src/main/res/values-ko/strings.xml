@@ -562,6 +562,8 @@
     <string name="glass_liquid">리퀴드</string>
     <string name="glass_liquid_detail">독, 폴더, 뉴스, ‘모든 앱’에 가장자리가 밝은 투명 유리를 사용합니다. iDuo에서 설정한 배경화면은 가장자리에서 굴절됩니다.</string>
     <string name="glass_liquid_android_wallpaper">이 배경화면은 Android에서 설정되었으며, Android에서는 앱이 배경화면을 읽을 수 없어 유리가 투명하게 유지됩니다. 여기서 같은 이미지를 선택하면 가장자리에서 굴절됩니다.</string>
+    <string name="glass_accent">배경화면 강조 색상</string>
+    <string name="glass_accent_detail">다크 모드에서 독과 폴더의 유리가 더 어두워지고 배경화면 색상이 은은하게 더해집니다.</string>
     <string name="status_menu_battery">배터리</string>
     <string name="status_menu_wifi">Wi-Fi</string>
     <string name="status_menu_mobile">모바일 네트워크</string>
