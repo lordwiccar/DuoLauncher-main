@@ -196,7 +196,7 @@
     <string name="icon_style_original">Original</string>
     <string name="icon_style_dark">Dark</string>
     <string name="icon_style_tinted">Tinted</string>
-    <string name="icon_style_detail">Dark keeps each app\u2019s picture on a dark background; Tinted draws it in one light color, and apps without a single-color icon use Dark. Icons from an icon pack, and older icons that are not adaptive, stay as they are.</string>
+    <string name="icon_style_detail">Dark keeps each app\u2019s picture on a dark background. Tinted draws every icon in one color from the wallpaper\u2019s palette (Material You): light on dark in dark mode, dark on light otherwise. Apps without a single-color icon get one made from their picture. Icons from an icon pack stay as they are, and with Dark, so do older icons that are not adaptive.</string>
     <string name="icon_style_when_dark">Only in dark mode</string>
     <string name="icon_style_when_dark_detail">Follows the color mode, including sunrise / sunset.</string>
     <string name="all_apps_view">All apps view</string>

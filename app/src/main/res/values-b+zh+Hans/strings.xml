@@ -177,7 +177,7 @@
     <string name="icon_style_original">原始</string>
     <string name="icon_style_dark">深色</string>
     <string name="icon_style_tinted">着色</string>
-    <string name="icon_style_detail">“深色”将每个应用的图案放在深色背景上；“着色”以一种浅色绘制图案，没有单色图标的应用则使用“深色”。图标包中的图标以及非自适应的旧图标保持不变。</string>
+    <string name="icon_style_detail">“深色”将每个应用的图案放在深色背景上。“着色”使用壁纸配色（Material You）中的一种颜色绘制所有图标：深色模式下为深色背景上的浅色，其他情况下为浅色背景上的深色。没有单色图标的应用将根据其图案生成图标。图标包中的图标保持不变；在“深色”下，非自适应的旧图标也保持不变。</string>
     <string name="icon_style_when_dark">仅在深色模式下</string>
     <string name="icon_style_when_dark_detail">跟随颜色模式，包括日出 / 日落。</string>
     <string name="all_apps_view">“所有应用”视图</string>

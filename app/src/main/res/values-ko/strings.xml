@@ -177,7 +177,7 @@
     <string name="icon_style_original">원본</string>
     <string name="icon_style_dark">다크</string>
     <string name="icon_style_tinted">틴트</string>
-    <string name="icon_style_detail">‘다크’는 각 앱의 그림을 어두운 배경에 표시하고, ‘틴트’는 그림을 하나의 밝은 색으로 그리며 단색 아이콘이 없는 앱에는 ‘다크’를 사용합니다. 아이콘 팩의 아이콘과 적응형이 아닌 오래된 아이콘은 그대로 유지됩니다.</string>
+    <string name="icon_style_detail">‘다크’는 각 앱의 그림을 어두운 배경에 표시합니다. ‘틴트’는 모든 아이콘을 배경화면 색상 팔레트(Material You)의 한 가지 색으로 그립니다. 다크 모드에서는 어두운 배경에 밝은 색, 그 외에는 밝은 배경에 어두운 색입니다. 단색 아이콘이 없는 앱은 앱 그림으로 아이콘을 만듭니다. 아이콘 팩의 아이콘은 그대로 유지되며, ‘다크’에서는 적응형이 아닌 오래된 아이콘도 그대로 유지됩니다.</string>
     <string name="icon_style_when_dark">다크 모드에서만</string>
     <string name="icon_style_when_dark_detail">일출 / 일몰을 포함한 색상 모드를 따릅니다.</string>
     <string name="all_apps_view">모든 앱 보기 방식</string>

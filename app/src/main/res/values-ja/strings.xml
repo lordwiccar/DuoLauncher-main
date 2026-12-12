@@ -177,7 +177,7 @@
     <string name="icon_style_original">オリジナル</string>
     <string name="icon_style_dark">ダーク</string>
     <string name="icon_style_tinted">ティント</string>
-    <string name="icon_style_detail">「ダーク」は各アプリの絵柄を暗い背景に表示します。「ティント」は絵柄を 1 色の明るい色で描き、単色アイコンのないアプリには「ダーク」を使います。アイコンパックのアイコンと、アダプティブではない古いアイコンはそのままです。</string>
+    <string name="icon_style_detail">「ダーク」は各アプリの絵柄を暗い背景に表示します。「ティント」はすべてのアイコンを壁紙のカラーパレット（Material You）の 1 色で描きます。ダークモードでは暗い背景に明るい色、それ以外では明るい背景に暗い色です。単色アイコンのないアプリには、絵柄からアイコンを作成します。アイコンパックのアイコンはそのままで、「ダーク」ではアダプティブではない古いアイコンもそのままです。</string>
     <string name="icon_style_when_dark">ダークモードのときのみ</string>
     <string name="icon_style_when_dark_detail">日の出 / 日の入りを含むカラーモードに従います。</string>
     <string name="all_apps_view">「すべてのアプリ」の表示</string>

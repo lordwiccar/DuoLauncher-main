@@ -200,7 +200,7 @@
     <string name="icon_style_original">Původní</string>
     <string name="icon_style_dark">Tmavý</string>
     <string name="icon_style_tinted">Tónovaný</string>
-    <string name="icon_style_detail">Tmavý ponechá obrázek aplikace na tmavém pozadí, Tónovaný ho vykreslí jednou světlou barvou; aplikace bez jednobarevné ikony použijí Tmavý. Ikony z balíčku ikon a starší neadaptivní ikony zůstanou beze změny.</string>
+    <string name="icon_style_detail">Tmavý ponechá obrázek aplikace na tmavém pozadí. Tónovaný vykreslí každou ikonu jednou barvou z palety tapety (Material You): v tmavém režimu světlou na tmavém, jinak tmavou na světlém. Aplikace bez jednobarevné ikony dostanou ikonu vytvořenou z jejich obrázku. Ikony z balíčku ikon zůstanou beze změny a u stylu Tmavý také starší neadaptivní ikony.</string>
     <string name="icon_style_when_dark">Jen v tmavém režimu</string>
     <string name="icon_style_when_dark_detail">Řídí se barevným režimem, i podle východu a západu slunce.</string>
     <string name="all_apps_view">Zobrazení všech aplikací</string>
