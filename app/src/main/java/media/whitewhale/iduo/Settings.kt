@@ -398,7 +398,7 @@ private fun settingsEntries(): List<SettingsEntry> {
             R.string.display_layout_separate, R.string.cover_columns) +
         entries(SettingsPage.DOCK, R.string.dock_background, R.string.settings_dock_mode, R.string.dock_mode_slide, R.string.settings_dock_count, R.string.dock_width, R.string.dock_align, R.string.dock_height) +
         entries(SettingsPage.GESTURES, R.string.gesture_down, R.string.gesture_double, R.string.gesture_up,
-            R.string.gesture_side, R.string.settings_search_button, R.string.settings_service_title) +
+            R.string.gesture_side, R.string.settings_search_button, R.string.search_history_title, R.string.settings_service_title) +
         entries(SettingsPage.NEWS, R.string.left_page, R.string.news_edition, R.string.news_topics, R.string.rss_sources) +
         entries(SettingsPage.SYSTEM, R.string.customize_language, R.string.backup_title, R.string.help_home_title) +
         entries(SettingsPage.SUPPORT, R.string.customize_help, R.string.customize_about, R.string.customize_changelog,
@@ -1022,6 +1022,18 @@ private fun GesturesPage(state: LauncherState, model: LauncherModel, serviceOn: 
             Choice(listOf(stringResource(R.string.settings_search_google) to "google-search-switch",
                 stringResource(R.string.settings_search_apps) to "search-apps-choice"),
                 if (state.googleSearch) 0 else 1, { model.setGoogleSearch(it == 0) })
+        }
+    }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { SearchHistory.load(context) }
+    SectionCaption(stringResource(R.string.search_history_title))
+    SettingsGroup {
+        GroupBody {
+            Detail(stringResource(R.string.search_history_detail))
+            OutlinedButton(onClick = { SearchHistory.clear(context) }, Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("search-history-clear"),
+                enabled = SearchHistory.entries.isNotEmpty()) {
+                Text(stringResource(if (SearchHistory.entries.isEmpty()) R.string.search_history_empty else R.string.search_history_clear))
+            }
         }
     }
 }

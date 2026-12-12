@@ -109,7 +109,7 @@
     <string name="help_shade">Přejetím na ploše dolů otevřete systémové panely, dvojím klepnutím na volné místo zamknete obrazovku. Poprvé iDuo vysvětlí volitelné nastavení Usnadnění přístupu v Androidu. Služba pouze otevírá systémové panely a zamyká obrazovku.</string>
     <string name="help_shade_setup">Nastavit gesta plochy</string>
     <string name="help_search_title">Vyhledávání</string>
-    <string name="help_search">Přejeďte na ploše nahoru a můžete hledat. Při psaní se zobrazí odpovídající aplikace; klávesa hledání nebo lupa vyhledá výraz na Googlu.</string>
+    <string name="help_search">Přejeďte na ploše nahoru a můžete hledat. Při psaní se zobrazí odpovídající aplikace a v prvním řádku vaše předchozí vyhledávání, která začínají stejně; klávesa hledání nebo lupa vyhledá výraz na Googlu.</string>
     <string name="spotlight_hint">Hledat aplikace a na Googlu</string>
     <string name="help_news_title">Stránka se zprávami</string>
     <string name="help_news">Přejeďte doprava z první stránky plochy a zobrazí se zprávy. V Nastavení → Stránka se zprávami zvolíte Google News nebo vlastní RSS a vyberete edici, rubriky nebo zdroje; totéž umí ikona nastavení na stránce.</string>
@@ -474,6 +474,12 @@
     <string name="settings_search_button_detail">Co otevře lupa vpravo dole</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">Hledání aplikací</string>
+    <string name="search_history_title">Historie vyhledávání</string>
+    <string name="search_history_detail">Při vyhledávání na Googlu z hledání na ploše se výraz znovu nabídne, jakmile napíšete jeho první písmena. Návrhy se ukládají pouze v tomto zařízení. Návrh odstraníte podržením prstu.</string>
+    <string name="search_history_clear">Vymazat historii vyhledávání</string>
+    <string name="search_history_empty">Žádná uložená vyhledávání</string>
+    <string name="search_history_remove">Odstranit z historie vyhledávání</string>
+    <string name="search_history_recent">Předchozí vyhledávání</string>
     <string name="settings_service_title">Služba Gesta plochy</string>
     <string name="settings_service_on">Zapnuto</string>
     <string name="settings_service_off">Vypnuto · potřebná pro gesta označená níže</string>

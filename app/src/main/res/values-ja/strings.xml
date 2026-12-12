@@ -98,7 +98,7 @@
     <string name="help_shade">ホームで下にスワイプするとシステムパネルが開き、空いている場所をダブルタップすると画面がロックされます。初回は、iDuo が Android のオプションのユーザー補助設定について説明します。このサービスはシステムパネルを開くことと画面のロックのみを行います。</string>
     <string name="help_shade_setup">ホームジェスチャーを設定</string>
     <string name="help_search_title">検索</string>
-    <string name="help_search">ホームで上にスワイプすると検索できます。入力に合わせてアプリが表示され、検索キーまたは虫眼鏡で Google を検索します。</string>
+    <string name="help_search">ホーム画面で上にスワイプすると検索できます。入力すると該当するアプリが表示され、最初の行には同じ文字列で始まる過去の検索履歴が表示されます。検索キーまたは虫眼鏡アイコンをタップすると、Googleで検索できます。</string>
     <string name="spotlight_hint">アプリと Google を検索</string>
     <string name="help_news_title">ニュースページ</string>
     <string name="help_news">最初のホームページから右にスワイプするとニュースが表示されます。「設定」→「ニュースページ」で Google ニュースまたは独自の RSS フィードを選択し、エディション、セクション、ソースを選べます。ページ上の設定アイコンからも同じ操作ができます。</string>
@@ -415,6 +415,12 @@
     <string name="settings_search_button_detail">右下の虫眼鏡で開くもの</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">アプリ検索</string>
+    <string name="search_history_title">検索履歴</string>
+    <string name="search_history_detail">ホームの検索からGoogleで検索すると、最初の数文字を入力しただけで、そのフレーズが再び候補として表示されます。候補は、この端末にのみ保存されます。候補を削除するには、その候補を長押ししてください。</string>
+    <string name="search_history_clear">検索履歴を消去</string>
+    <string name="search_history_empty">保存された検索はありません</string>
+    <string name="search_history_remove">検索履歴から削除</string>
+    <string name="search_history_recent">過去の検索</string>
     <string name="settings_service_title">ホームジェスチャーサービス</string>
     <string name="settings_service_on">オン</string>
     <string name="settings_service_off">オフ · 以下の印が付いたジェスチャーに必要です</string>

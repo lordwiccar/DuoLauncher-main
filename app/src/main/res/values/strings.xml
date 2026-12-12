@@ -109,7 +109,7 @@
     <string name="help_shade">Swipe down on Home for the system panels; double-tap empty space to lock the screen. The first time, iDuo explains Android’s optional Accessibility setting. The service only opens the system panels and locks the screen.</string>
     <string name="help_shade_setup">Set up Home gestures</string>
     <string name="help_search_title">Search</string>
-    <string name="help_search">Swipe up on Home to search. Matching apps appear as you type; the search key or the magnifier searches Google.</string>
+    <string name="help_search">Swipe up on Home to search. Matching apps appear as you type, with your earlier searches that start the same way in the first row; the search key or the magnifier searches Google.</string>
     <string name="spotlight_hint">Search apps and Google</string>
     <string name="help_news_title">News page</string>
     <string name="help_news">Swipe right from the first Home page for the news. Under Settings → News page, choose Google News or your own RSS feeds and pick the edition, sections or sources; the settings icon on the page does the same.</string>
@@ -457,6 +457,12 @@
     <string name="settings_search_button_detail">What the magnifier at the lower right opens</string>
     <string name="settings_search_google">Google</string>
     <string name="settings_search_apps">App search</string>
+    <string name="search_history_title">Search history</string>
+    <string name="search_history_detail">When you search Google from Home search, the phrase is suggested again as soon as you type its first letters. Suggestions are kept only on this device. Touch and hold a suggestion to remove it.</string>
+    <string name="search_history_clear">Clear search history</string>
+    <string name="search_history_empty">No searches remembered</string>
+    <string name="search_history_remove">Remove from search history</string>
+    <string name="search_history_recent">Earlier searches</string>
     <string name="settings_service_title">Home gestures service</string>
     <string name="settings_service_on">On</string>
     <string name="settings_service_off">Off · needed for the gestures marked below</string>

@@ -3,7 +3,12 @@ package media.whitewhale.iduo
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -11,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,7 +30,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -61,10 +70,13 @@ internal fun <T> rankedMatches(items: List<T>, query: String, limit: Int, label:
 /** Width of one result column, including its label. */
 private val SPOTLIGHT_CELL = 84.dp
 internal const val SPOTLIGHT_ROWS = 2
+/** The most earlier searches offered at once, in a row that scrolls sideways. */
+private const val SPOTLIGHT_SUGGESTIONS = 8
 
 /**
- * Home's search panel: a field at the top and up to [SPOTLIGHT_ROWS] rows of matching apps. The
- * keyboard's search key or the field's magnifier searches Google for the typed phrase.
+ * Home's search panel: a field at the top, earlier searches that begin with the typed letters, and
+ * up to [SPOTLIGHT_ROWS] rows of matching apps. The keyboard's search key or the field's magnifier
+ * searches Google for the typed phrase.
  */
 @Composable
 internal fun SpotlightPanel(
@@ -75,7 +87,11 @@ internal fun SpotlightPanel(
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
     BackHandler(onBack = onDismiss)
-    val search = { if (query.isNotBlank()) onWebSearch(query.trim()) }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { SearchHistory.load(context) }
+    // Every phrase sent to Google is remembered on the device and suggested again as it is typed.
+    val webSearch = { phrase: String -> SearchHistory.record(context, phrase); onWebSearch(phrase) }
+    val search = { if (query.isNotBlank()) webSearch(query.trim()) }
     val liquid = LocalGlassStyle.current == GlassStyle.LIQUID
     // Home behind is blurred like behind a folder; a tap outside the panel closes it.
     Box(Modifier.fillMaxSize()
@@ -86,6 +102,9 @@ internal fun SpotlightPanel(
             val columns = ((maxWidth - 16.dp) / SPOTLIGHT_CELL).toInt().coerceIn(4, 7)
             val matches = remember(apps, query, columns) {
                 rankedMatches(apps.filter { it.available }, query, columns * SPOTLIGHT_ROWS) { it.label }
+            }
+            val suggestions = remember(SearchHistory.entries, query) {
+                searchSuggestions(SearchHistory.entries, query, SPOTLIGHT_SUGGESTIONS)
             }
             Column(Modifier.clickable(remember { MutableInteractionSource() }, indication = null) { },
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -112,9 +131,11 @@ internal fun SpotlightPanel(
                 if (query.isNotBlank()) Surface(Modifier.fillMaxWidth().then(if (liquid) Modifier.liquidGlass(RoundedCornerShape(24.dp)) else Modifier),
                     shape = RoundedCornerShape(24.dp), color = Glass.copy(alpha = if (liquid) LIQUID_SEARCH_TINT else .6f), contentColor = Ink,
                     border = if (liquid) null else BorderStroke(1.dp, Color.White.copy(alpha = .38f))) {
-                    if (matches.isEmpty()) Text(stringResource(R.string.no_apps_found), Modifier.padding(20.dp).testTag("spotlight-empty"))
-                    else Column(Modifier.padding(8.dp)) {
-                        matches.chunked(columns).forEach { row ->
+                    Column(Modifier.padding(8.dp)) {
+                        if (suggestions.isNotEmpty()) SearchSuggestionRow(suggestions, onSearch = webSearch,
+                            onRemove = { SearchHistory.remove(context, it) })
+                        if (matches.isEmpty()) Text(stringResource(R.string.no_apps_found), Modifier.padding(12.dp).testTag("spotlight-empty"))
+                        else matches.chunked(columns).forEach { row ->
                             Row(Modifier.fillMaxWidth()) {
                                 row.forEach { app -> SpotlightApp(app, Modifier.weight(1f), onLaunch) }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
@@ -122,6 +143,27 @@ internal fun SpotlightPanel(
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/** Earlier searches that begin with the typed letters: a tap searches again, a long press forgets one. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun SearchSuggestionRow(suggestions: List<String>, onSearch: (String) -> Unit, onRemove: (String) -> Unit) {
+    val removeLabel = stringResource(R.string.search_history_remove)
+    val recent = stringResource(R.string.search_history_recent)
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(4.dp)
+        .semantics { contentDescription = recent }.testTag("spotlight-suggestions"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        suggestions.forEach { phrase ->
+            Row(Modifier.clip(RoundedCornerShape(50)).background(Ink.copy(alpha = .1f))
+                .combinedClickable(onLongClickLabel = removeLabel, onLongClick = { onRemove(phrase) }) { onSearch(phrase) }
+                .heightIn(min = 40.dp).padding(horizontal = 14.dp).testTag("spotlight-suggestion-$phrase"),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Rounded.History, null, Modifier.size(18.dp), tint = Ink.copy(alpha = .75f))
+                Text(phrase, Modifier.widthIn(max = 240.dp), maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 15.sp)
             }
         }
     }
