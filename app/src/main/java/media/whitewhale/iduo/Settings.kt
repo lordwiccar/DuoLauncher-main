@@ -1030,6 +1030,13 @@ private fun GesturesPage(state: LauncherState, model: LauncherModel, serviceOn: 
     SettingsGroup {
         GroupBody {
             Detail(stringResource(R.string.search_history_detail))
+        }
+        GroupDivider()
+        SwitchRow(stringResource(R.string.search_suggest_news), stringResource(R.string.search_suggest_news_detail),
+            SearchHistory.newsSuggestions, { SearchHistory.setNewsSuggestions(context, it) }, "search-news-switch",
+            icon = Icons.Rounded.Newspaper)
+        GroupDivider()
+        GroupBody {
             OutlinedButton(onClick = { SearchHistory.clear(context) }, Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("search-history-clear"),
                 enabled = SearchHistory.entries.isNotEmpty()) {
                 Text(stringResource(if (SearchHistory.entries.isEmpty()) R.string.search_history_empty else R.string.search_history_clear))

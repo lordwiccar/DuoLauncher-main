@@ -1429,7 +1429,9 @@ fun LauncherScreen(
         }
         if (spotlight) SpotlightPanel(state.apps, onDismiss = { spotlight = false; keyboard?.hide() },
             onLaunch = { app, bounds -> spotlight = false; onLaunchFrom(app, bounds) },
-            onWebSearch = { query -> spotlight = false; onWebSearch(query) })
+            onWebSearch = { query -> spotlight = false; onWebSearch(query) },
+            news = when (state.leftPage) { LeftPage.GOOGLE_NEWS -> NewsFeeds.googleNews; LeftPage.RSS -> NewsFeeds.custom; else -> null },
+            newsFromGoogle = state.leftPage == LeftPage.GOOGLE_NEWS)
         openFolderId?.let { id ->
             state.folders.firstOrNull { it.id == id }?.let { folder ->
                 val blocked = state.layout.unavailableCells()
