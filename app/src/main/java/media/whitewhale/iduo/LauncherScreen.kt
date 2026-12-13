@@ -144,7 +144,8 @@ fun LauncherScreen(
     onLaunch: (AppEntry) -> Unit, onMakeDefault: () -> Unit, onAppInfo: (AppEntry) -> Unit,
     isDefaultHome: Boolean, deviceStatus: DeviceStatus, onStatusMode: (Boolean) -> Unit, onWallpaperSettings: () -> Unit,
     searchRequests: Int = 0,
-    changelogRequests: Int = 0,
+    updatedTo: String? = null,
+    onUpdateSeen: () -> Unit = {},
     onLaunchFrom: (AppEntry, android.graphics.Rect?) -> Unit = { app, _ -> onLaunch(app) },
     onGoogleSearch: (android.graphics.Rect?) -> Boolean = { false },
     onWebSearch: (String) -> Unit = {},
@@ -299,11 +300,6 @@ fun LauncherScreen(
     } }
     LaunchedEffect(searchRequests) { if (searchRequests > 0) { drag.clear(); widgetSession = null; resizeSlot = null; sheet = ""; widgetPackage = null; widgetExactTarget = false; selectedId = null
         if (!state.googleSearch || !onGoogleSearch(null)) spotlight = true
-    } }
-    // The update notice opens the changelog in Settings.
-    LaunchedEffect(changelogRequests) { if (changelogRequests > 0) {
-        drag.clear(); selectedId = null; openFolderId = null; spotlight = false
-        customizationPage = SettingsPage.CHANGELOG; sheet = "settings"
     } }
     val widgetPickerBack = {
         if (widgetSession != null) {
@@ -974,6 +970,21 @@ fun LauncherScreen(
                         }
                     }
                 }
+            }
+            // After an update, once: a notice at the top of Home that opens the changelog.
+            var announced by remember { mutableStateOf("") }
+            if (updatedTo != null) announced = updatedTo
+            androidx.compose.animation.AnimatedVisibility(
+                visible = updatedTo != null && sheet.isEmpty() && !showFirstRun && selectedId == null && resizeSlot == null &&
+                    widgetSession == null && !spotlight && openFolderId == null && pager.currentPage >= 0,
+                modifier = Modifier.align(Alignment.TopCenter).padding(top = (topBar + 8f).dp, start = 16.dp, end = 16.dp),
+                enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically { -it / 2 },
+                exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.slideOutVertically { -it / 2 },
+            ) {
+                UpdateCard(announced, onOpen = {
+                    onUpdateSeen(); drag.clear(); dockOpen = false
+                    customizationPage = SettingsPage.CHANGELOG; sheet = "settings"
+                }, onClose = onUpdateSeen)
             }
             if (showFirstRun) {
                 ModalBottomSheet(
@@ -2216,6 +2227,29 @@ private fun AppTile(app: AppEntry, size: Float, labels: Boolean, modifier: Modif
         if (labels) Text(app.label, color = Color.White, fontSize = 11.sp, lineHeight = 14.sp, maxLines = 1,
             overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center,
             style = TextStyle(shadow = Shadow(Color.Black.copy(alpha = .55f), Offset(0f, 1f), 3f)), modifier = Modifier.padding(top = 4.dp))
+    }
+}
+
+@Composable
+private fun UpdateCard(version: String, onOpen: () -> Unit, onClose: () -> Unit) {
+    val shape = RoundedCornerShape(22.dp)
+    val liquid = LocalGlassStyle.current == GlassStyle.LIQUID
+    Surface(Modifier.widthIn(max = 440.dp).clip(shape).clickable(onClick = onOpen)
+        .then(if (liquid) Modifier.liquidGlass(shape) else Modifier).testTag("update-card"),
+        color = (LocalGlassAccent.current ?: Glass).copy(alpha = if (liquid) .7f else .94f), contentColor = Ink, shape = shape,
+        border = if (liquid) null else androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = .6f))) {
+        Row(Modifier.padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Rounded.NewReleases, null, Modifier.size(22.dp))
+            Column(Modifier.weight(1f, fill = false).padding(start = 12.dp, end = 4.dp)) {
+                Text(stringResource(R.string.update_card_title, version), fontWeight = FontWeight.SemiBold,
+                    style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.update_card_text), style = MaterialTheme.typography.bodySmall,
+                    color = Ink.copy(alpha = .7f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            IconButton(onClick = onClose, Modifier.testTag("update-card-close")) {
+                Icon(Icons.Rounded.Close, stringResource(R.string.update_card_close), Modifier.size(20.dp))
+            }
+        }
     }
 }
 
