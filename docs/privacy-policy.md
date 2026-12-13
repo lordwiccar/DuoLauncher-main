@@ -4,7 +4,7 @@ title: iDuo Launcher – Privacy Policy
 
 # iDuo Launcher – Privacy Policy
 
-**Effective date:** 12 December 2026 · **App:** iDuo Launcher (`media.whitewhale.iduo`) for Android
+**Effective date:** 13 December 2026 · **App:** iDuo Launcher (`media.whitewhale.iduo`) for Android
 **Developer:** Danny, whitewhale.media · **Contact:** [studio@whitewhale.media](mailto:studio@whitewhale.media)
 
 [Česká verze níže](#zásady-ochrany-soukromí--česky)
@@ -89,7 +89,7 @@ Changes to this policy will be published on this page with a new effective date.
 
 # Zásady ochrany soukromí – česky
 
-**Účinnost od:** 12. prosince 2026 · **Aplikace:** iDuo Launcher (`media.whitewhale.iduo`) pro Android
+**Účinnost od:** 13. prosince 2026 · **Aplikace:** iDuo Launcher (`media.whitewhale.iduo`) pro Android
 **Vývojář:** Danny, whitewhale.media · **Kontakt:** [studio@whitewhale.media](mailto:studio@whitewhale.media)
 
 ## Shrnutí
