@@ -97,6 +97,9 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
+// Home scrolls by itself while an icon is held at its top or bottom edge: 18 px per 60 Hz frame.
+private const val EDGE_SCROLL_PX_PER_MS = 18f / 16f
+
 internal val Ink: Color
     @Composable get() = LocalDuoPalette.current.ink
 internal val Glass: Color
@@ -1732,16 +1735,20 @@ private fun HomePagePane(
     val backgroundTarget = firstEmptyHomeCell(state, page)
     val verticalEdge = with(LocalDensity.current) { 42.dp.toPx() }
     LaunchedEffect(drag.active, page, paneBounds) {
+        // One step per displayed frame, sized by the time since the last one, so the speed is the same at 60 and 120 Hz.
+        var lastFrame = 0L
         while (drag.active) {
+            val frame = withFrameNanos { it }
+            val step = if (lastFrame == 0L) 0f else ((frame - lastFrame) / 1_000_000f).coerceAtMost(50f) * EDGE_SCROLL_PX_PER_MS
+            lastFrame = frame
             val pointer = drag.pointer
             val amount = when {
                 !paneBounds.contains(pointer) -> 0f
-                pointer.y < paneBounds.top + verticalEdge && homeScroll.canScrollBackward -> -18f
-                pointer.y > paneBounds.bottom - verticalEdge && homeScroll.canScrollForward -> 18f
+                pointer.y < paneBounds.top + verticalEdge && homeScroll.canScrollBackward -> -step
+                pointer.y > paneBounds.bottom - verticalEdge && homeScroll.canScrollForward -> step
                 else -> 0f
             }
             if (amount != 0f) homeScroll.scrollBy(amount)
-            delay(16)
         }
     }
     val homeOptions = stringResource(R.string.home_options)
